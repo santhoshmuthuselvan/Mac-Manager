@@ -276,7 +276,7 @@ class _MainLayoutState extends State<MainLayout> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              'Santhosh',
+                                              'Local User',
                                               style: GoogleFonts.inter(fontWeight: FontWeight.w700, fontSize: 13),
                                               overflow: TextOverflow.clip,
                                               maxLines: 1,

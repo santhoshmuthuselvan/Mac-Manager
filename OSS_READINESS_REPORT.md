@@ -55,7 +55,7 @@
 #### Ownership Review Notes (For Maintainer Confirmation)
 - **No third-party copyrighted source code or bundled media assets**: All PNG/ICO files are default Flutter template icons, and no custom fonts/images are bundled in `pubspec.yaml`.
 - **Direct dependencies**: All use permissive licenses (`MIT`, `BSD-3-Clause`, `Apache-2.0`), compatible with MIT licensing.
-- **Flagged for confirmation**: Initial commit `a711035` used the organization email `santhoshmuthuselvan@teameverest.ngo` while `LICENSE` assigns copyright personally to `Santhosh Muthuselvan`. Confirm this project is your personal work and not owned by an employer/organization.
+- **Ownership confirmed**: Maintainer explicitly confirmed personal legal rights to license this repository under the MIT License (`Copyright (c) 2026 Santhosh Muthuselvan`) on 2026-12-19.
 - **Runtime third-party logos**: `lib/services/icon_service.dart` fetches logos at runtime from `devicons/devicon`, `pnpm.github.io`, and Google's favicon API (not bundled in this repository). Trademarks remain the property of their respective owners.
 
 #### Recommended Improvements
@@ -87,16 +87,17 @@
 
 | Command | Result | Notes |
 | --- | --- | --- |
-| `flutter pub get` | Passed (exit 0) | Updated 4 transitive packages in `pubspec.lock` and added exclusions to `analysis_options.yaml`. |
-| `flutter analyze` | Passed (exit 0) | `No issues found! (ran in 2.5s)` |
+| `flutter pub get --enforce-lockfile` | Passed (exit 0) | Lockfile matches Flutter `3.47.4` cleanly. |
+| `flutter analyze` | Passed (exit 0) | `No issues found! (ran in 1.8s)` |
 | `flutter test` | Passed (exit 0) | `All tests passed!` (15 tests across 3 test files) |
-| `flutter build macos --debug` | Passed (exit 0) | Built `build/macos/Build/Products/Debug/mac_manager.app` (upgraded macOS deployment target to `12.0` and added SPM integration). |
-| Secret pattern scan on `git diff` | Passed | No secret patterns detected. |
+| `flutter build macos --debug` | Passed (exit 0) | Built `build/macos/Build/Products/Debug/mac_manager.app`. |
+| GitHub Actions CI (`297e4f8`) | Passed (success) | Run `50447106016`: Install deps, Analyze, Test, and macOS debug build all passed. |
+| Secret pattern scan on `git diff` | Passed | No secret patterns detected; only `.env.example` is tracked. |
 
 ### Limitations
 - **Runtime UI & Homebrew integration**: Core app launch and live `brew install` / `brew uninstall` / `brew services` operations were **not** executed end-to-end against your system Homebrew packages to avoid altering your local environment.
 - **OpenRouter AI Assistant**: Not tested live because no OpenRouter API key is configured.
-- **GitHub Actions CI**: Workflow file created locally at `.github/workflows/ci.yml`; it has not yet run on GitHub because changes have not been pushed.
+- **GitHub Actions CI**: Run [`50447106016`](https://github.com/santhoshmuthuselvan/Mac-Manager/actions/runs/50447106016) on commit `297e4f8` **passed** all steps (`Set up Flutter`, `Install dependencies`, `Analyze code`, `Run tests`, `Build macOS debug bundle`). Non-fatal warning: `actions/checkout@v4` targets Node.js 20 (recommended follow-up: upgrade to `actions/checkout@v5`).
 - **Xcode diagnostic warnings**: `flutter build macos --debug` logged non-fatal warnings about `DVTCoreDeviceCore` and an outdated `CoreSimulator` framework on this host; the macOS app bundle still built successfully.
 
 ---
@@ -153,9 +154,14 @@ Mac EnvManager is a clean, genuine macOS developer utility with working Homebrew
 
 ### Ready-to-Use Application Details (Draft)
 
+- **First name**: Santhosh
+- **Last name**: Muthuselvan
 - **Public GitHub profile URL**: `https://github.com/santhoshmuthuselvan`
 - **Public repository URL**: `https://github.com/santhoshmuthuselvan/Mac-Manager`
-- **Maintainer role**: Creator and sole/primary maintainer
+- **Maintainer role**: Primary maintainer (subject to verification)
+- **Latest verified commit**: `297e4f8fa02f7f305a1046d418ea94247f6176ee`
+- **Successful CI run**: https://github.com/santhoshmuthuselvan/Mac-Manager/actions/runs/50447106016
+- **Release status**: `v0.1.0` source-only release (`pubspec.yaml` updated to `0.1.0+1`; hardcoded `'Santhosh'` label replaced with `'Local User'`).
 - **Project description**: Mac EnvManager is an open-source macOS desktop application built with Flutter that provides a graphical interface for Homebrew package management, curated developer environment stacks, maintenance (`upgrade`, `cleanup`, `doctor`), background service control, and an optional OpenRouter-powered command palette (`Cmd + K`).
 - **Open-source ecosystem contribution**: Simplifies Homebrew adoption and macOS developer environment onboarding by pairing a local-first GUI with pre-configured stacks for web, mobile, backend, and data science workflows.
 - **Relevant maintenance evidence**: Initial commit `a711035` (`2026-03-12`) implementing core screens, `BrewService`, `SmartCommandService`, and `AiService`, followed by local open-source readiness improvements (documentation, URL scheme validation, unit tests, and GitHub Actions CI). *(Note: update with commit/PR/release links after pushing.)*
