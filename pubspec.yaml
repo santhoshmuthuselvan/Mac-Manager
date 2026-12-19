@@ -1,5 +1,5 @@
 name: mac_manager
-description: "A new Flutter project."
+description: "A macOS desktop application built with Flutter for managing Homebrew packages, developer stacks, and services."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

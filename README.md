@@ -1,67 +1,151 @@
-#  Mac EnvManager
+# Mac EnvManager
 
-**Mac EnvManager** is a premium, high-performance macOS desktop application designed to streamline the developer experience. It provides a stunning, high-fidelity interface for managing Homebrew packages, development environments, and system services, powered by a local-first architecture and integrated AI intelligence.
+A macOS desktop application built with Flutter for managing Homebrew packages, development tool stacks, maintenance tasks, and background services.
 
-![Mac EnvManager Hero Image](https://raw.githubusercontent.com/mac-env-manager/assets/main/hero.png) *(Placeholder for your future screenshot)*
+> **Project status:** Open-source early release preparation (`MIT License`). See [License](#license).
 
-## ✨ Key Features
+## Problem It Solves
 
-### 🧠 AI Smart Command Assistant (`Cmd + K`)
-A floating, natural-language-ready command palette powered by **OpenRouter (Llama 3)**.
-- **Natural Language Intent**: Type "Setup a Web Dev environment" and watch it recommend and batch-install tools.
-- **Dynamic suggestions**: Resolves actions across the entire app (Screens, Stacks, Packages).
+Managing macOS development environments through the terminal requires remembering Homebrew subcommands, tracking outdated formulae and casks, toggling background services, and setting up standard developer toolsets on new machines. Mac EnvManager wraps the local `brew` CLI in a graphical desktop interface with curated developer stacks and an optional natural-language command palette.
 
-### 🍱 Developer Stacks
-One-click environment provisioning. 
-- **Pre-configured toolsets**: Web Development, Mobile (Flutter/iOS/Android), Backend (Go/Rust), and Data Science.
-- **Customizable installs**: Choose exactly which tools from a stack to install.
+## Features
 
-### 🔍 Discover & Install
-A beautiful visual registry for the entire Homebrew ecosystem.
-- **Rich Media**: High-quality icons for thousands of formulae and casks.
-- **Micro-animations**: Premium hover effects and satisfying installation feedback.
+All features below are implemented in the repository:
 
-### 🛠️ Maintenance & Services
-Keep your Mac lean and healthy.
-- **One-tap Maintenance**: `brew cleanup`, `brew update`, and `brew doctor` via a gorgeous Maintenance dashboard.
-- **Service Management**: Start, stop, and monitor background services like Redis, PostgreSQL, and Nginx.
+- **Dashboard & Installed Tools**: Lists installed Homebrew formulae and casks via `brew info --installed --json=v2` and displays detailed package metadata (version, description, homepage, dependencies, caveats, analytics when available).
+- **Discover & Install**: Searches Homebrew packages (`brew search` + `brew info --json=v2`) and supports installing, upgrading, and uninstalling formulae and casks.
+- **Developer Stacks**: Pre-configured toolsets with selectable formulae and casks:
+  - *Web Developer* (`node`, `git`, `pnpm`, `yarn`, `visual-studio-code`, `google-chrome`, `postman`, `docker`)
+  - *Mobile App Developer* (`flutter`, `cocoapods`, `android-studio`, `visual-studio-code`, `xcode`)
+  - *Data Scientist* (`python@3.11`, `r`, `postgresql`, `anaconda`, `table-plus`, `docker`)
+  - *Backend Engineer* (`go`, `rust`, `docker`, `mysql`, `redis`, `insomnia`, `docker`, `table-plus`)
+- **Maintenance**: Lists outdated packages (`brew outdated --json=v2`), previews cleanup candidates (`brew cleanup --dry-run`), runs upgrades, executes `brew cleanup --prune=all`, and runs `brew doctor`.
+- **Services**: Lists and manages Homebrew background services via `brew services list` and `brew services <action> <name>`.
+- **Activity Sidebar**: Tracks up to 10 recent Homebrew operations (running, succeeded, failed) in memory.
+- **Command Palette (`Cmd + K`)**:
+  - Instant local suggestions for stacks, screen navigation, and Homebrew search.
+  - Optional AI-assisted intent resolution via the [OpenRouter](https://openrouter.ai/) API (`meta-llama/llama-3-8b-instruct:free`).
 
-## 🚀 Tech Stack
+### Known Limitations
 
-- **Frontend**: Flutter (3.x) for high-performance desktop rendering.
-- **State Management**: `Provider` + `AppState` patterns.
-- **Animations**: `flutter_animate` for high-fidelity micro-interactions.
-- **AI Engine**: OpenRouter REST API integration (supporting any model, optimized for Llama 3).
-- **Backend**: Direct shell integration with `zsh` and `Homebrew`.
+- **macOS only**: The app invokes the host `brew` CLI directly. Other Flutter platform directories (`android/`, `ios/`, `linux/`, `web/`, `windows/`) are default template scaffolding and are not supported targets.
+- **Non-sandboxed**: `macos/Runner/DebugProfile.entitlements` and `macos/Runner/Release.entitlements` disable the macOS App Sandbox (`com.apple.security.app-sandbox = false`) so the app can run `brew`.
+- **In-memory AI key**: Your OpenRouter API key is held in memory only for the current session and is not persisted across restarts.
+- **Audio feedback stub**: `lib/services/audio_service.dart` is currently a debug-only placeholder stub.
+- **No `brew update` action yet**: Maintenance covers `upgrade`, `cleanup`, and `doctor`.
 
-## 🛠️ Installation
+## Tech Stack
 
-### Prerequisites
-- macOS 12.0+
-- [Homebrew](https://brew.sh/) installed.
-- [Flutter SDK](https://docs.flutter.dev/get-started/install/macos) (for building from source).
+- **Framework**: Flutter (`Dart SDK ^3.11.1`; verified locally with Flutter 3.47.4 / Dart 3.13.3)
+- **State Management**: `provider`
+- **UI & Animation**: `google_fonts`, `flutter_animate`, `cupertino_icons`
+- **Networking & Links**: `http`, `url_launcher`
+- **System Integration**: Direct `Process.run` / `Process.start` calls to Homebrew (`brew`)
+- **Linting & Testing**: `flutter_lints`, `flutter_test`
 
-### Getting Started
+## System Requirements
+
+- macOS 12.0 or later (configured in `macos/Runner.xcodeproj/project.pbxproj` and `macos/Podfile`)
+- [Homebrew](https://brew.sh/) installed at `/opt/homebrew/bin/brew` or `/usr/local/bin/brew`
+- [Flutter SDK](https://docs.flutter.dev/get-started/install/macos) (Dart `^3.11.1`)
+- Xcode (required to build the macOS desktop target)
+
+## Installation
+
 1. Clone the repository:
+
    ```bash
-   git clone https://github.com/yourusername/mac_manager.git
+   git clone https://github.com/santhoshmuthuselvan/Mac-Manager.git
+   cd Mac-Manager
    ```
-2. Install dependencies:
+
+2. Install Dart and Flutter dependencies:
+
    ```bash
    flutter pub get
    ```
-3. Run the app:
-   ```bash
-   flutter run -d macos
-   ```
 
-## 🔐 AI Configuration
-To enable the Smart Command Assistant:
-1. Open the **Command Palette** (`Cmd + K`).
-2. Click the **Settings icon** (⚙️).
-3. Paste your **OpenRouter API Key**.
-4. Toggle **AI Intelligence** ON.
+## Environment Configuration
 
----
+The app does **not** require any environment variables or `.env` file to run core Homebrew features.
 
-Built with ❤️ for the Mac Power User.
+If you want to enable the optional AI Smart Command Assistant (`Cmd + K`):
+
+1. Create an API key on [OpenRouter](https://openrouter.ai/).
+2. Launch the app and press `Cmd + K`.
+3. Click the Settings icon in the command palette.
+4. Paste your OpenRouter API key and toggle **Enable AI Intelligence** on.
+
+See `.env.example` for reference. The current build does not automatically load `.env` files at startup.
+
+## Local Development
+
+Run the app on macOS:
+
+```bash
+flutter run -d macos
+```
+
+## Build and Testing
+
+Run static analysis:
+
+```bash
+flutter analyze
+```
+
+Run automated tests:
+
+```bash
+flutter test
+```
+
+Build the macOS app (debug):
+
+```bash
+flutter build macos --debug
+```
+
+Build the macOS app (release):
+
+```bash
+flutter build macos --release
+```
+
+## Deployment & Distribution
+
+Release binaries are not yet published on GitHub Releases. To build a local `.app` bundle, run `flutter build macos --release`. The output is generated under `build/macos/Build/Products/Release/`.
+
+Before distributing publicly, configure a proper bundle identifier (`macos/Runner/Configs/AppInfo.xcconfig`), Apple Developer code signing, and notarization.
+
+## Project Structure
+
+```text
+Mac-Manager/
+├── lib/
+│   ├── main.dart                     # App entrypoint, theme, layout, Cmd+K shortcut
+│   ├── components/                   # Reusable dialogs, sidebar, command palette
+│   ├── models/                       # BrewPackage, OutdatedPackage, BrewOperation, StackDefinition
+│   ├── providers/                    # AppState (ChangeNotifier)
+│   ├── screens/                      # Dashboard, Installed, Discover, Maintenance, Services, Stacks
+│   ├── services/                     # BrewService, AiService, SmartCommandService, IconService, AudioService
+│   └── theme/                        # Color palette constants
+├── macos/                            # macOS runner, entitlements, Xcode project
+├── test/                             # Unit tests for models and services
+├── .github/                          # Issue/PR templates and CI workflow
+├── .env.example                      # Optional OpenRouter key documentation
+├── pubspec.yaml                      # Package manifest and dependencies
+└── analysis_options.yaml             # Dart analyzer and lint rules
+```
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+
+For security vulnerabilities, please follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2026 Santhosh Muthuselvan.

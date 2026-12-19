@@ -215,7 +215,12 @@ class ToolDetailDialog extends StatelessWidget {
         if (pkg.homepage != null) ...[
           _buildSectionHeader('Website'),
           InkWell(
-            onTap: () => launchUrl(Uri.parse(pkg.homepage!)),
+            onTap: () {
+              final uri = Uri.tryParse(pkg.homepage!);
+              if (uri != null && (uri.scheme == 'https' || uri.scheme == 'http')) {
+                launchUrl(uri);
+              }
+            },
             child: Row(
               children: [
                 const Icon(Icons.language_rounded, size: 16, color: AppColors.primary),

@@ -23,8 +23,8 @@ class AiService {
         headers: {
           'Authorization': 'Bearer $apiKey',
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://github.com/mac-env-manager', // Optional
-          'X-Title': 'Mac EnvManager', // Optional
+          'HTTP-Referer': 'https://github.com/santhoshmuthuselvan/Mac-Manager',
+          'X-Title': 'Mac EnvManager',
         },
         body: jsonEncode({
           'model': _model,
